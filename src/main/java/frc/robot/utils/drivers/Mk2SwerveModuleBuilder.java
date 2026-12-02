@@ -11,6 +11,9 @@ import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.SparkBase.ControlType;
 import com.revrobotics.spark.config.SparkMaxConfig;
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
+import com.revrobotics.ResetMode;
+import com.revrobotics.PersistMode;
+
 
 import edu.wpi.first.math.util.Units;
 import edu.wpi.first.units.measure.Angle;
@@ -214,7 +217,7 @@ public class Mk2SwerveModuleBuilder {
 				config.closedLoop.i(constants.i);
 				config.closedLoop.d(constants.d);
 				config.encoder.positionConversionFactor(2.0 * Math.PI / reduction);
-				motor.configure(config, null, null);
+				motor.configure(config, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
 				RelativeEncoder encoder = motor.getEncoder();
 
 		SparkClosedLoopController controller = motor.getClosedLoopController();

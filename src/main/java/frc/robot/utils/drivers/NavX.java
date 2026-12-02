@@ -1,6 +1,7 @@
 package frc.robot.utils.drivers;
 
-import com.kauailabs.navx.frc.AHRS;
+import com.studica.frc.AHRS;
+import com.studica.frc.AHRS.NavXComType;
 import edu.wpi.first.wpilibj.SPI;
 import frc.robot.utils.math.Rotation2;
 
@@ -12,8 +13,7 @@ public final class NavX extends Gyroscope {
 	}
 
 	public NavX(SPI.Port port, byte updateRate) {
-		navX = new AHRS(port, updateRate);
-	}
+		navX = new AHRS(NavXComType.kMXP_SPI, updateRate);	}
 
 	@Override
 	public void calibrate() {
