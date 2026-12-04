@@ -31,7 +31,6 @@ import frc.robot.utils.drivers.Mk2SwerveModuleBuilder;
 import frc.robot.utils.drivers.NavX;
 import frc.robot.utils.drivers.SwerveModule;
 import frc.robot.utils.math.Vector2;
-import frc.robot.utils.drivers.SimGyroscope;
 public class DriveSubsystem extends SubsystemBase {
 
 	private static final double TRACKWIDTH	= Units.inchesToMeters(23);
@@ -96,16 +95,11 @@ public class DriveSubsystem extends SubsystemBase {
 			new Translation2d(-TRACKWIDTH / 2.0, WHEELBASE / 2.0),
 			new Translation2d(-TRACKWIDTH / 2.0, -WHEELBASE / 2.0));
 
-	private final Gyroscope gyroscope;
+	private final Gyroscope gyroscope = new NavX(SPI.Port.kMXP);
 	public ShuffleboardTab tab = Shuffleboard.getTab("Drivetrain");
 
 	/** Creates a new DriveSubsystem. */
 	public DriveSubsystem() {
-	gyroscope = RobotBase.isSimulation()
-			? new SimGyroscope()
-			: new NavX(SPI.Port.kMXP);
-
-
 		gyroscope.calibrate();
 		gyroscope.setInverted(true); // You might not need to invert the gyro
 
