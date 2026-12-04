@@ -28,6 +28,9 @@ public final class Constants {
 	public static final class MotorIDs
 	{
 		public static final int FlyWheelID = 31;
+		public static final int IntakeID_A = 1;
+		public static final int IntakeID_B = 2;
+
 	}
 
 	public static final class Swerve {
@@ -54,4 +57,9 @@ public final class Constants {
 		public static final int DRIVETRAIN_BACK_RIGHT_DRIVE_MOTOR = 9;
 		public static final double BROffset = 0;
 	  }
+
+	public static final class Intake{
+		public static final double INTAKE_DEFAULT_SPEED = .1;
+		public static final double OUTTAKE_DEFAULT_SPEED = -.1;
+	}
 }

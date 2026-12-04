@@ -9,10 +9,14 @@ import frc.robot.subsystems.DriveSubsystem;
 import frc.robot.subsystems.indexer.Indexer;
 import frc.robot.subsystems.indexer.IndexerIO.Indexer_State;
 import frc.robot.subsystems.intake.Intake;
+//import frc.robot.subsystems.intake.IntakeIO;
+import frc.robot.subsystems.intake.IntakeIOCTRE;
+import frc.robot.subsystems.intake.IntakeIOSIM;
 import frc.robot.subsystems.intake.IntakeIO.Intake_State;
 import frc.robot.subsystems.shooter.Shooter;
 import frc.robot.subsystems.shooter.ShooterIO.Shooter_State;
 import edu.wpi.first.math.geometry.Translation2d;
+import edu.wpi.first.wpilibj.RobotBase;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
@@ -53,7 +57,7 @@ public class RobotContainer {
 
 		this.m_drive = new DriveSubsystem();
 		
-		this.m_intake = new Intake();
+		this.m_intake = new Intake (RobotBase.isSimulation() ? new IntakeIOSIM() : new IntakeIOCTRE());
 		this.m_indexer = new Indexer();
 		this.m_shooter = new Shooter();
 		

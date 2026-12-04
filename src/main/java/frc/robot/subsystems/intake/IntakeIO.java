@@ -14,4 +14,8 @@ public interface IntakeIO {
 	}
 
 	public void updateInputs(ShooterIOInputs input);
+
+	public default void stopMotor(){}
+	public default void moveMotors(double speed){}
+	
 }
