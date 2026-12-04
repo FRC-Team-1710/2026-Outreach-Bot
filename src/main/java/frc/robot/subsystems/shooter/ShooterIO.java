@@ -5,12 +5,13 @@ public interface ShooterIO {
 	public enum Shooter_State
 	{
 		IDLE,
-		REV
+		REV,
+		RPMHIGH,
+		RPMLOW
 	}
 
-	class ShooterIOInputs {
-		public Shooter_State state;
-	}
+  public default void setSpeed(double speed){
+    
+  } 
 
-	public void updateInputs(ShooterIOInputs input);
 }

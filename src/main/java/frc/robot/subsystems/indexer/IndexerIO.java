@@ -9,9 +9,7 @@ public interface IndexerIO {
 		INDEXING
 	}
 
-	class ShooterIOInputs {
-		public Indexer_State state;
-	}
-
-	public void updateInputs(ShooterIOInputs input);
+	  public default void setSpeed(double speed){
+	  }
+	  	
 }

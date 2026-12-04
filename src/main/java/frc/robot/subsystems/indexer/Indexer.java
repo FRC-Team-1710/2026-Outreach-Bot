@@ -4,16 +4,27 @@
 
 package frc.robot.subsystems.indexer;
 
+import com.ctre.phoenix6.hardware.TalonFX;
+
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import frc.robot.Constants;
 import frc.robot.subsystems.indexer.IndexerIO.Indexer_State;
 
 public class Indexer extends SubsystemBase {
+	private final IndexerIO m_io;
+	private final TalonFX m_flyWheel;
 
 	private Indexer_State m_state;
 
-	public Indexer() {
+	public Indexer(IndexerIO io) {
+		this.m_io = io;
 		this.m_state = Indexer_State.IDLE;
+		this.m_flyWheel = new TalonFX(Constants.MotorIDs.FlyWheelID);
 	}
+
+  public void setRandom() {
+    m_io.setSpeed(Math.random());
+  }
 
 
 	public void periodic()
