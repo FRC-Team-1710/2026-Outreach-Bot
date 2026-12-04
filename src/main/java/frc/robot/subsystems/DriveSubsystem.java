@@ -18,6 +18,7 @@ import edu.wpi.first.math.kinematics.SwerveModuleState;
 import edu.wpi.first.math.util.Units;
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.wpilibj.AnalogInput;
+import edu.wpi.first.wpilibj.RobotBase;
 import edu.wpi.first.wpilibj.SPI;
 import edu.wpi.first.wpilibj.TimedRobot;
 import edu.wpi.first.wpilibj.shuffleboard.Shuffleboard;
@@ -30,7 +31,7 @@ import frc.robot.utils.drivers.Mk2SwerveModuleBuilder;
 import frc.robot.utils.drivers.NavX;
 import frc.robot.utils.drivers.SwerveModule;
 import frc.robot.utils.math.Vector2;
-
+import frc.robot.utils.drivers.SimGyroscope;
 public class DriveSubsystem extends SubsystemBase {
 
 	private static final double TRACKWIDTH	= Units.inchesToMeters(23);
@@ -95,11 +96,16 @@ public class DriveSubsystem extends SubsystemBase {
 			new Translation2d(-TRACKWIDTH / 2.0, WHEELBASE / 2.0),
 			new Translation2d(-TRACKWIDTH / 2.0, -WHEELBASE / 2.0));
 
-	private final Gyroscope gyroscope = new NavX(SPI.Port.kMXP);
+	private final Gyroscope gyroscope;
 	public ShuffleboardTab tab = Shuffleboard.getTab("Drivetrain");
 
 	/** Creates a new DriveSubsystem. */
 	public DriveSubsystem() {
+	gyroscope = RobotBase.isSimulation()
+			? new SimGyroscope()
+			: new NavX(SPI.Port.kMXP);
+
+
 		gyroscope.calibrate();
 		gyroscope.setInverted(true); // You might not need to invert the gyro
 
